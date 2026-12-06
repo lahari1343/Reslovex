@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResolveX - College Complaint System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif
+        }
+
+        body {
+            background: #f8f9ff
+        }
+
+        .header {
+            background: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05)
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #6366f1, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .badge {
+            background: #f1f5ff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        .top-btns {
+            display: flex;
+            gap: 8px
+        }
+
+        .small-btn {
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 1.5px solid #e5e7eb;
+            background: white;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px
+        }
+
+        .small-btn.admin {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5
+        }
+
+        .blue-bar {
+            height: 12px;
+            background: linear-gradient(90deg, #4f46e5, #06b6d4);
+            margin: 0 10px;
+            border-radius: 0 0 10px 10px
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 25px 0;
+            flex-wrap: wrap
+        }
+
+        .filter-btn {
+            padding: 9px 20px;
+            border-radius: 25px;
+            border: 1.5px solid #e5e7eb;
+            background: white;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .filter-btn.active {
+            background: #fb923c;
+            color: white;
+            border-color: #fb923c
+        }
+
+        .main {
+            display: grid;
+            grid-template-columns: 1fr 1.7fr;
+            gap: 20px;
+            padding: 0 25px 30px;
+            max-width: 1300px;
+            margin: auto
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06)
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1.5px solid #e5e7eb;
+            margin-bottom: 15px;
+            font-size: 14px;
+            outline: none
+        }
+
+        textarea {
+            height: 90px;
+            resize: vertical
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .feed-item {
+            padding: 14px 16px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px
+        }
+
+        .canteen {
+            background: #fff7ed;
+            border-left: 4px solid #fb923c
+        }
+
+        .hostel {
+            background: #f5f3ff;
+            border-left: 4px solid #8b5cf6
+        }
+
+        .academics {
+            background: #ecfdf5;
+            border-left: 4px solid #10b981
+        }
+
+        .library {
+            background: #fef2f2;
+            border-left: 4px solid #f87171
+        }
+
+        .status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            color: white;
+            white-space: nowrap
+        }
+
+        .pending {
+            background: #f59e0b
+        }
+
+        .urgent {
+            background: #ef4444
+        }
+
+        .solved {
+            background: #10b981
+        }
+
+        .progress {
+            background: #6366f1
+        }
+
+        .action-btn {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 5px
+        }
+
+        .solve {
+            background: #10b981;
+            color: white
+        }
+
+        .prog {
+            background: #6366f1;
+            color: white
+        }
+
+        #splash {
+            position: fixed;
+            inset: 0;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            text-align: center;
+            transition: opacity .6s
+        }
+
+        #splash h1 {
+            font-size: 72px;
+            margin: 0;
+            color: #2563eb;
+            font-weight: 800;
+            animation: zoom .8s ease
+        }
+
+        @keyframes zoom {
+            from {
+                transform: scale(.7);
+                opacity: 0
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .5);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center
+        }
+
+        .modal-box {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px
+        }
+
+        @media(max-width:800px) {
+            .main {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="splash">
+        <h1>ResolveX</h1>
+        <p style="margin:12px 0 0;font-size:20px;color:#334155">Your Voice, Resolved.</p>
+        <p style="margin:6px 0 0;font-size:18px;color:#64748b">Raise it. Track it. Resolve it.</p>
+    </div>
+    <script>setTimeout(() => { let s = document.getElementById('splash'); s.style.opacity = '0'; setTimeout(() => s.style.display = 'none', 600) }, 2500)</script>
+
+    <div class="header">
+        <div class="logo">ResolveX</div>
+        <div class="top-btns">
+            <button class="small-btn" onclick="openTrack()">🔍 Track Status</button>
+            <button class="small-btn admin" id="adminBtn" onclick="openAdmin()">👩‍💼 Admin Login</button>
+        </div>
+    </div>
+    <div class="blue-bar"></div>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterFeed('All',this)">All</button>
+        <button class="filter-btn" onclick="filterFeed('Canteen',this)">🎁 Canteen</button>
+        <button class="filter-btn" onclick="filterFeed('Hostel',this)">🏠 Hostel</button>
+        <button class="filter-btn" onclick="filterFeed('Academics',this)">📚 Academics</button>
+        <button class="filter-btn" onclick="filterFeed('Library',this)">📖 Library</button>
+    </div>
+
+    <div class="main">
+        <div class="card">
+            <h3>Raise Complaint 📝</h3>
+            <input id="name" placeholder="Your Name - Lahari">
+            <select id="category">
+                <option>🎁 Canteen - Food / Cleanliness</option>
+                <option>🏠 Hostel - Room / Water / WiFi</option>
+                <option>📚 Academics - Lab / Faculty</option>
+                <option>📖 Library - Books / System</option>
+            </select>
+            <input id="title" placeholder="Complaint Title">
+            <textarea id="desc" placeholder="Describe issue in detail..."></textarea>
+            <select id="priority">
+                <option>Priority: Normal</option>
+                <option>Priority: Urgent</option>
+            </select>
+            <button class="btn" onclick="submitComplaint()">Submit Complaint</button>
+            <p id="lastId" style="margin-top:10px;font-size:13px;color:#059669;font-weight:700"></p>
+        </div>
+        <div class="card">
+            <h3>Live Feed 🔴 <span id="adminTag" style="font-size:12px;color:#ef4444;display:none">- ADMIN MODE</span>
+            </h3>
+            <div id="feed">Loading...</div>
+        </div>
+    </div>
+
+    <!-- TRACK MODAL -->
+    <div class="modal" id="trackModal">
+        <div class="modal-box">
+            <h3>🔍 Track Complaint</h3><br><input id="trackId" placeholder="Ex: RX-101 or Title type chey"><button
+                class="btn" onclick="doTrack()">Check Status</button>
+            <div id="trackResult" style="margin-top:15px"></div><button class="small-btn"
+                style="margin-top:10px;width:100%" onclick="closeModals()">Close</button>
+        </div>
+    </div>
+
+    <!-- ADMIN MODAL -->
+    <div class="modal" id="adminModal">
+        <div class="modal-box">
+            <h3>👩‍💼 Admin Login</h3>
+            <p style="font-size:12px;color:grey">Demo: admin / 1234</p><br><input id="adminUser"
+                placeholder="Username"><input id="adminPass" type="password" placeholder="Password"><button class="btn"
+                onclick="doAdminLogin()">Login</button><button class="small-btn" style="margin-top:10px;width:100%"
+                onclick="closeModals()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const API = '/api/complaints';
+        let allComplaints = [];
+        let isAdmin = false;
+
+        async function load() {
+            try {
+                let res = await fetch(API); allComplaints = await res.json();
+                if (allComplaints.length == 0) {
+                    allComplaints = [
+                        { id: 'RX-101', title: "Samosa too oily", category: "🎁 Canteen", date: "2m ago", status: "Pending" },
+                        { id: 'RX-102', title: "Hostel WiFi not working", category: "🏠 Hostel", date: "15m ago", status: "Urgent" },
+                        { id: 'RX-103', title: "Lab system issue CS-3", category: "📚 Academics", date: "1h ago", status: "Pending" },
+                        { id: 'RX-104', title: "DBMS book not available", category: "📖 Library", date: "2h ago", status: "Solved" }
+                    ];
+                }
+                render(allComplaints);
+            } catch (e) {
+                if (allComplaints.length == 0) {
+                    allComplaints = [
+                        { id: 'RX-101', title: "Samosa too oily", category: "🎁 Canteen", date: "2m ago", status: "Pending" },
+                        { id: 'RX-102', title: "Hostel WiFi not working", category: "🏠 Hostel", date: "15m ago", status: "Urgent" },
+                        { id: 'RX-103', title: "Lab system issue CS-3", category: "📚 Academics", date: "1h ago", status: "Pending" },
+                        { id: 'RX-104', title: "DBMS book not available", category: "📖 Library", date: "2h ago", status: "Solved" }
+                    ]; render(allComplaints);
+                }
+            }
+        }
+        function render(list) {
+            document.getElementById('feed').innerHTML = list.map((c, i) => {
+                let bg = c.category.includes('Canteen') ? 'canteen' : c.category.includes('Hostel') ? 'hostel' : c.category.includes('Academics') ? 'academics' : 'library';
+                let sCls = c.status == 'Urgent' ? 'urgent' : c.status == 'Solved' ? 'solved' : c.status == 'In Progress' ? 'progress' : 'pending';
+                let adminBtns = isAdmin ? `<div><button class="action-btn prog" onclick="changeStatus(${i},'In Progress')">In Progress</button><button class="action-btn solve" onclick="changeStatus(${i},'Solved')">Solved ✅</button></div>` : '';
+                return `<div class="feed-item ${bg}"><div><b>${c.title}</b><br><small>${c.id || ''} • ${c.category} • ${c.date || 'Just now'}</small><br>${adminBtns}</div><span class="status ${sCls}">${c.status || 'Pending'}</span></div>`;
+            }).join('');
+        }
+        function filterFeed(cat, btn) { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); if (cat == 'All') render(allComplaints); else render(allComplaints.filter(f => f.category.includes(cat))) }
+        async function submitComplaint() {
+            let newId = 'RX-' + (100 + allComplaints.length + 1);
+            let data = { id: newId, name: document.getElementById('name').value, category: document.getElementById('category').value, title: document.getElementById('title').value, desc: document.getElementById('desc').value, date: "Just now", status: document.getElementById('priority').value.includes('Urgent') ? 'Urgent' : 'Pending' };
+            if (!data.title) return alert("Title pettu!");
+            try { await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); } catch (e) { }
+            allComplaints.unshift(data); render(allComplaints);
+            document.getElementById('lastId').innerHTML = "✅ Saved! Nee Complaint ID: <b>" + newId + "</b> - Idi note chesuko, Track cheyochu!";
+            document.getElementById('title').value = ''; document.getElementById('desc').value = '';
+        }
+        function openTrack() { document.getElementById('trackModal').style.display = 'flex' }
+        function openAdmin() { if (isAdmin) { isAdmin = false; document.getElementById('adminTag').style.display = 'none'; document.getElementById('adminBtn').innerText = '👩‍💼 Admin Login'; render(allComplaints); alert('Admin Logout ayyav'); return } document.getElementById('adminModal').style.display = 'flex' }
+        function closeModals() { document.getElementById('trackModal').style.display = 'none'; document.getElementById('adminModal').style.display = 'none' }
+        function doAdminLogin() { let u = document.getElementById('adminUser').value; let p = document.getElementById('adminPass').value; if (u == 'admin' && p == '1234') { isAdmin = true; document.getElementById('adminTag').style.display = 'inline'; document.getElementById('adminBtn').innerText = 'Logout Admin'; closeModals(); render(allComplaints); alert('Welcome Admin! Ippudu prathi complaint kindha Solved button vasthadi.') } else alert('Wrong! admin / 1234 ivvu') }
+        function changeStatus(index, newStatus) { allComplaints[index].status = newStatus; render(allComplaints); alert('Status changed to ' + newStatus) }
+        function doTrack() { let q = document.getElementById('trackId').value.toLowerCase(); let f = allComplaints.find(c => (c.id && c.id.toLowerCase() == q) || c.title.toLowerCase().includes(q)); document.getElementById('trackResult').innerHTML = f ? `<b>${f.title}</b><br>ID: ${f.id}<br>Status: <b style="color:#059669">${f.status}</b><br>Category: ${f.category}` : `<b style="color:red">Complaint dorakaledhu! ID sarigga kottu. Ex: RX-101</b>` }
+        load();
+    </script>
+</body>
+
+</html>
